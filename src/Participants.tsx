@@ -50,7 +50,7 @@ export const Participants: FC<ParticipantsProps> = ({
   shuffleNames,
   sortNames,
   names,
-  mode, // Destructure mode
+  mode: _mode,
 }) => {
   const [participant, setParticipant] = useState('');
   const [error, setError] = useState('');

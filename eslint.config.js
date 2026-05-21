@@ -2,45 +2,53 @@ import js from '@eslint/js';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import prettierPlugin from 'eslint-plugin-prettier';
-import reactPlugin from 'eslint-plugin-react';
-import { ESLint } from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import react from 'eslint-plugin-react';
+import prettier from 'eslint-plugin-prettier';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import tseslint from 'typescript-eslint';
 
-export default {
-  ignores: ['dist'], // Handle ignored folders
-  extends: [
-    js.configs.recommended,
-    'eslint:recommended',
-    'plugin:react/recommended',
-    'plugin:@typescript-eslint/recommended', // Add TypeScript ESLint rules
-    'prettier', // Ensure Prettier overrides other configs
-  ],
-  files: ['**/*.{js,jsx,ts,tsx}'], // Combine JS and TS files
-  parser: tsParser, // Use TypeScript parser
-  parserOptions: {
-    ecmaVersion: 2020,
-    globals: globals.browser,
-    ecmaFeatures: {
-      jsx: true,
+export default tseslint.config(
+  { ignores: ['dist', 'node_modules'] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  react.configs.flat.recommended,
+  react.configs.flat['jsx-runtime'],
+  {
+    files: ['**/*.{ts,tsx,js,jsx}'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
     },
-    sourceType: 'module',
+    plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
+      prettier,
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
+      'prettier/prettier': 'error',
+      'no-multiple-empty-lines': ['error', { max: 1 }],
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
+    },
   },
-  plugins: {
-    'react-hooks': reactHooks,
-    'react-refresh': reactRefresh,
-    react: reactPlugin,
-    prettier: prettierPlugin,
-    '@typescript-eslint': ESLint, // Add TypeScript ESLint plugin
+  {
+    files: ['server/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
   },
-  rules: {
-    ...reactHooks.configs.recommended.rules,
-    'react-refresh/only-export-components': [
-      'warn',
-      { allowConstantExport: true },
-    ],
-    'prettier/prettier': 'error', // Enforce Prettier rules as ESLint errors
-    'no-multiple-empty-lines': ['error', { max: 1 }],
-    '@typescript-eslint/no-unused-vars': 'warn', // Example TypeScript-specific rule
-  },
-};
+  eslintConfigPrettier,
+);

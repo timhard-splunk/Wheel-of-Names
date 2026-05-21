@@ -64,20 +64,70 @@ Wheel of Names is similar, but allows us to create a virtual wheel, putting our 
 To run the app, follow these steps.
 
 1. Ensure that [NodeJS](http://nodejs.org/) is installed.
-2. Install [bun](https://bun.sh/docs/installation).
-3. From the project folder, execute the following commands:
+2. From the project folder, execute the following commands:
 
 To install dependencies:
 
 ```shell
-  bun install
+  npm install
 ```
 
-To run the app:
+To run the frontend and the API server together:
 
 ```shell
-  bun run dev
+  npm run dev:all
 ```
+
+The Vite dev server proxies `/api` to the local Express backend on port `3001`.
+
+## Standup integration setup (Confluence + Azure OpenAI)
+
+The right-hand summary panel pulls each team member's most recent standup notes from Confluence and runs them through Azure OpenAI for parsing. To enable this locally:
+
+### 1. Configure environment variables
+
+Copy the example file and fill in the blanks:
+
+```shell
+  cp .env.example .env
+```
+
+You'll need:
+
+- **Atlassian API token** — generate at <https://id.atlassian.com/manage-profile/security/api-tokens>.
+- **Azure OpenAI resource** — endpoint, API key, deployment name, and API version.
+- **Confluence space key** *(optional)* — used only to build prettier `webUrl` links. Without it, links fall back to `viewpage.action?pageId=...`.
+
+> The `.env` file is gitignored. Do not commit real credentials.
+
+### 2. Configure your team roster
+
+The roster is **not** checked in. Copy the template and populate it with your team:
+
+```shell
+  cp src/TeamNamesExample.json src/TeamNames.json
+```
+
+Each entry has a display name and the Confluence page ID for that person's standup page:
+
+```json
+[
+  { "name": "Alex", "confluencePageId": "1234567890" },
+  { "name": "Jordan", "confluencePageId": "0987654321" }
+]
+```
+
+You can find a page ID in the page URL after `.../pages/<id>/...`, or by editing the page and inspecting the URL.
+
+`src/TeamNames.json` is gitignored. If you ever need to update the structure for others on the project, update `src/TeamNamesExample.json` instead.
+
+### 3. Start the app
+
+```shell
+  npm run dev:all
+```
+
+Spin the wheel — when a name is selected the panel will fetch and summarize that person's most recent standup entry on demand.
 
 ## Star History
 

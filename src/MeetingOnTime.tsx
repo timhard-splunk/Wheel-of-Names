@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { FC } from 'react';
+import { useCallback, useEffect, useState, type FC } from 'react';
 import styled from 'styled-components';
 
 const MeetingOnTimeText = styled.div`
@@ -12,25 +11,22 @@ interface MeetingOnTimeProps {
   names: string[];
 }
 
-export const MeetingOnTime: FC<MeetingOnTimeProps> = ({
-  names
-}) => {
-
+export const MeetingOnTime: FC<MeetingOnTimeProps> = ({ names }) => {
   const [isMeetingOnTime, setIsMeetingOnTime] = useState(true);
 
-  const calculateMeetingStatus = () => {
+  const calculateMeetingStatus = useCallback(() => {
     const remainingMinutes = 60 - new Date().getMinutes();
     const requiredMinutes = names.length * 5;
     return requiredMinutes < remainingMinutes;
-  };
-  
+  }, [names]);
+
   useEffect(() => {
     const interval = setInterval(() => {
       setIsMeetingOnTime(calculateMeetingStatus());
     }, 10000);
     setIsMeetingOnTime(calculateMeetingStatus());
     return () => clearInterval(interval);
-  }, [names]);
+  }, [calculateMeetingStatus]);
 
   return (
     <MeetingOnTimeText>
@@ -40,5 +36,5 @@ export const MeetingOnTime: FC<MeetingOnTimeProps> = ({
         <h1 style={{ color: 'red' }}>Meeting is running late</h1>
       )}
     </MeetingOnTimeText>
-  )
+  );
 };

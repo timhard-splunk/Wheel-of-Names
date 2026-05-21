@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.env
+src/TeamNames.json
+
+# TypeScript incremental build artifacts
+*.tsbuildinfo

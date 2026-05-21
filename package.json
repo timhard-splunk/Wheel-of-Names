@@ -5,12 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "concurrently \"npm run server\" \"npm run dev\"",
+    "server": "tsx server/index.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "cors": "*",
     "canvas-confetti": "^1.9.3",
+    "dotenv": "*",
+    "express": "*",
+    "openai": "*",
     "prettier": "^3.3.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -18,20 +24,25 @@
     "styled-components": "^6.1.13"
   },
   "devDependencies": {
+    "@types/cors": "*",
+    "@types/express": "*",
     "@eslint/js": "^9.9.0",
     "@types/react": "^18.3.3",
+    "@types/node": "^22.10.0",
     "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^8.4.0",
     "@typescript-eslint/parser": "^8.4.0",
     "@vitejs/plugin-react-swc": "^3.5.0",
+    "concurrently": "*",
     "eslint": "^9.10.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-react": "^7.35.2",
-    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
     "typescript": "^5.5.3",
+    "tsx": "*",
     "typescript-eslint": "^8.0.1",
     "vite": "^5.4.1"
   }

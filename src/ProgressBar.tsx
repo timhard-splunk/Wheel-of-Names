@@ -32,19 +32,12 @@ const ProgressText = styled.div`
   pointer-events: none; /* Prevent text from interfering with clicks */
 `;
 
-
 interface ProgressBarProps {
   currentName: string;
 }
 
-export const ProgressBar: FC<ProgressBarProps> = ({
-  currentName,
-}) => {
+export const ProgressBar: FC<ProgressBarProps> = ({ currentName }) => {
   const [progress, setProgress] = useState(0);
-
-  const incrementProgress = () => {
-    setProgress((prev) => Math.min(prev + 10, 100)); // Increment by 10%, max 100%
-  };
 
   const isSpeakerTime = progress <= 60;
   const isQATime = progress > 60 && progress < 100;
@@ -62,7 +55,7 @@ export const ProgressBar: FC<ProgressBarProps> = ({
             clearInterval(interval);
             return prev;
           }
-          return prev + .033; // Increment by .05 every 100ms
+          return prev + 0.033; // Increment by .05 every 100ms
           //return prev + 1; // for testing
         });
       }, 100); // Adjust the interval duration (100 ms)
@@ -75,21 +68,15 @@ export const ProgressBar: FC<ProgressBarProps> = ({
 
   return (
     <div>
-    {isSpeakerTime && (
-      <h1>{currentName} only</h1>
-    )}
-    {isQATime && (
-      <h1>Ask {currentName} Questions</h1>
-    )}
-    {isOvertime && (
-      <h1>We need to spin!</h1>
-    )}
+      {isSpeakerTime && <h1>{currentName} only</h1>}
+      {isQATime && <h1>Ask {currentName} Questions</h1>}
+      {isOvertime && <h1>We need to spin!</h1>}
 
-    <ProgressContainer>
-      <ProgressFill width={progress} />
-      <ProgressText>{Math.round(progress)}%</ProgressText>
-    </ProgressContainer>
-    {/* <button onClick={incrementProgress}>Increment Progress</button> */}
+      <ProgressContainer>
+        <ProgressFill width={progress} />
+        <ProgressText>{Math.round(progress)}%</ProgressText>
+      </ProgressContainer>
+      {/* <button onClick={incrementProgress}>Increment Progress</button> */}
     </div>
   );
 };
